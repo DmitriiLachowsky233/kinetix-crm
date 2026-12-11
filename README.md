@@ -1,32 +1,29 @@
-# React + TypeScript + Vite
+# Kinetix Design Studio — CRM для дизайн-студии
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Небольшая CRM-система для управления дизайн-студией. Помогает вести базу клиентов, следить за воронкой сделок, контролировать дедлайны по задачам и смотреть базовую аналитику по выручке.
 
-Currently, two official plugins are available:
+Потыкать живое демо: https://kinetix-crm-gules.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Что умеет
 
-## React Compiler
+* **Задачи (CRUD):** создание и удаление задач через модалку, фильтрация по типам и статусам, дедлайны с точностью до минут и аккуратные toast-уведомления при действиях.
+* **Клиенты и сделки:** база заказчиков, ведение проектов по этапам и учёт бюджетов.
+* **Финансы:** графики с историей выручки и основными цифрами по студии.
+* **Работа без бэкенда:** при первом открытии подгружаются тестовые данные, а все изменения сохраняются в `localStorage` — можно смело кликать и тестировать, при перезагрузке ничего не пропадёт.
+* **Адаптив и темы:** интерфейс нормально выглядит и на широком мониторе, и с телефона; есть переключатель светлой и тёмной темы на CSS-переменных.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Стек
 
-## Expanding the Oxlint configuration
+* **База:** React, TypeScript, Vite
+* **Стили:** Tailwind CSS v4, CSS Variables
+* **Стейт:** Zustand (с сохранением в `localStorage`)
+* **Иконки:** Lucide React
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Как запустить у себя
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+git clone https://github.com/DmitriiLachowsky233/kinetix-crm.git
+cd kinetix-crm
+npm install
+npm run dev
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
